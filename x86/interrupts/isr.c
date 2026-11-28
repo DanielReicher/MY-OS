@@ -20,5 +20,5 @@ void ISR_Initialize()
 
 void ISR_RegisterHandler(int interrupt, ISRHandler handler)
 {
-
+    ISRHandlers[interrupt] = handler;
 }
