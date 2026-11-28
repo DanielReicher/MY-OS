@@ -42,7 +42,12 @@ boot := boot.asm
 build_dir := build
 img := $(build_dir)/floppy.img
 bin := $(build_dir)/boot.bin
-c_obj := test.o stdlib.o
+c_src := test.c stdlib.c $(wildcard Interrupts/*.c)
+asm_src := $(wildcard Interrupts/*.asm)
+c_obj := $(c_src:.c=.o)
+asm_obj := $(asm_src:.asm=.o)
+all_obj := $(c_obj) $(asm_obj)
+
 
 
 # Define a rule called 'run' that builds and runs. This rule is the default
@@ -64,8 +69,11 @@ $(bin): $(src) | $(build_dir)
 %.o: %.c
 	$(gcc) $(gcc_flags) $< -c -o $@
 
-test.out: $(c_obj)
-	$(ld) $(ld_flags) $(c_obj) -o test.out
+%.o: %.asm
+	nasm $< "-f" elf32 "-o" $@
+
+test.out: $(all_obj)
+	$(ld) $(ld_flags) $(all_obj) "-o" test.out
 	
 test.bin: test.out
 	@# The `-O` flag specifies the output format.
@@ -78,5 +86,4 @@ $(build_dir):
 .PHONY: clean
 clean:
 	rm -r -f build
-	rm -f $(c_obj) test.out test.bin
-
+	rm "-f" $(all_obj) test.out test.bin

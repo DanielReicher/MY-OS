@@ -1,4 +1,5 @@
 #include "pic.h"
+#include "io.h"
 
 void PIC_sendEOI(uint8_t irq)
 {
@@ -78,7 +79,7 @@ void IRQ_set_mask(uint8_t IRQline)
     outb(port, value);
 }
 
-void PIC_clear_mask(uint8_t IRQline)
+void IRQ_clear_mask(uint8_t IRQline)
 {
     uint8_t port;
     uint8_t value;

@@ -21,4 +21,7 @@ a function to get the interrupt into the cpu
 */
 uint8_t __attribute__((cdecl)) inb(uint16_t port);
 
+void outb(uint16_t port, uint8_t val);
+uint8_t inb(uint16_t port);
+
 #endif

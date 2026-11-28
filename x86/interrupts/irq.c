@@ -29,8 +29,11 @@ void IRQ_registerHandler(int irq, IRQHandler handler)
 
     if(irq >= 8)
     {
-        IRQ_clear_mask(CASCADE_IRQ) //irq2
+        IRQ_clear_mask(CASCADE_IRQ); //irq2
     }
 }
 
-void IRQ_handler(Registers* regs);
+void IRQ_handler(Registers* regs)
+{
+    
+}

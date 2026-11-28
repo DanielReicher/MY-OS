@@ -11,5 +11,5 @@ inb:
     bits 32
     mov dx, [esp + 4]
     xor eax, eax
-    in al, dx ;in- readd data from a hardware port into a CPU register (AL, AX, or EAX)
+    in al, dx ;in- read data from a hardware port into a CPU register (AL, AX, or EAX)
     ret 
