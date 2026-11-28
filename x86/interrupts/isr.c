@@ -22,3 +22,13 @@ void ISR_RegisterHandler(int interrupt, ISRHandler handler)
 {
     ISRHandlers[interrupt] = handler;
 }
+
+void ISR_exception_handler(Registers* regs)
+{
+    if(ISRHandlers[regs->interrupt] != NULL)
+    {
+        //look up the registered driver/handler for this interrupt vector and invoke it, passing the CPU registers state
+        ISRHandlers[regs->interrupt](regs); 
+    }
+    //TO-DO: add more else if and else for kernel panic
+}
