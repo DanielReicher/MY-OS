@@ -11,7 +11,7 @@ command_exists = $(shell command -v $(1))
 # ------ Tool Flags ------------------------------------------------------------
 # These are just some of the flags. Certain flags should be set in the Toolchain
 # section instead.
-gcc_flags := -m32 -nostdlib -ffreestanding -nostartfiles
+gcc_flags := -m32 -nostdlib -ffreestanding -nostartfiles -I.
 ld_flags := -Ttext 0x7E00 -e 0
 objcopy :=
 
@@ -42,7 +42,7 @@ boot := boot.asm
 build_dir := build
 img := $(build_dir)/floppy.img
 bin := $(build_dir)/boot.bin
-c_src := test.c stdlib.c $(wildcard Interrupts/*.c)
+c_src := test.c lib/stdlib.c $(wildcard Interrupts/*.c)
 asm_src := $(wildcard Interrupts/*.asm)
 c_obj := $(c_src:.c=.o)
 asm_obj := $(asm_src:.asm=.o)

@@ -1,3 +1,4 @@
+#include "lib/stdio.h"
 #include "isr.h"
 #include "idt.h"
 #include "io.h"

@@ -1,5 +1,5 @@
-#include "stdint.h"
-#include "stdlib.h"
+#include "lib/stdint.h"
+#include "lib/stdlib.h"
 
 #define VGA_ADDR ((unsigned char*)0xB8000)
 #define VGA_WIDTH 80
