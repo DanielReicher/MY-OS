@@ -14,11 +14,11 @@
 
 #define DECIMAL_BASE 10
 
-void clear_screen();
-void puts (const char *str);
+#define KEYBOARD_DATA_PORT 0x60 
 
-__attribute__((noreturn))
-void exception_handler(void);
+void clear_screen();
+
+void puts (const char *str);
 
 uint32_t memory_map_table_size(void);
 
@@ -77,11 +77,6 @@ void puts(const char *str)
         j++;
     }
 
-}
-
-void exception_handler()
-{
-    __asm__ volatile ("cli; hlt"); //hangs the computer
 }
 
 uint32_t memory_map_table_size()
