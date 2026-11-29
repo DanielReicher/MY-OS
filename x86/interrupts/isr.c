@@ -3,6 +3,7 @@
 #include "io.h"
 
 #define NUM_OF_INTERRUPTS 32
+#define INTERRUPT_GATE 0x8E
 
 ISRHandler ISRHandlers[NUM_OF_INTERRUPTS]; //*there are 256 interrupt vectors. TO-DO: add interrupts
 
@@ -14,7 +15,7 @@ void ISR_Initialize()
 
     for(i = 0; i < NUM_OF_INTERRUPTS; i++)
     {
-        idt_set_descriptor(i, isr_stub_table[i], 0x8E); // 0x8E = Interrupt Gate
+        idt_set_descriptor(i, isr_stub_table[i], INTERRUPT_GATE); 
     }
 }
 
