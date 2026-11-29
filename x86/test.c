@@ -1,5 +1,9 @@
 #include "lib/stdint.h"
 #include "lib/stdlib.h"
+#include "interrupts/keyboard.h"
+#include "interrupts/idt.h"
+#include "interrupts/isr.h"
+#include "interrupts/irq.h"
 
 #define VGA_ADDR ((unsigned char*)0xB8000)
 #define VGA_WIDTH 80
@@ -13,8 +17,6 @@
 #define MEM_TABLE_SIZE_ADRRESS 0x500
 
 #define DECIMAL_BASE 10
-
-#define KEYBOARD_DATA_PORT 0x60 
 
 void clear_screen();
 
@@ -31,6 +33,15 @@ void _start(void)
     clear_screen();
     puts(str);
     memory_map_table_size();
+
+    idt_init();
+    ISR_Initialize();
+    IRQ_initialize();
+    Keyboard_Initialize();
+
+    asm volatile ("sti"); //enable hardware interrupts
+
+    puts("Keyboard ready! Type something:\n");
 
     while (1) {
         asm (
@@ -88,6 +99,7 @@ uint32_t memory_map_table_size()
 
     itoa(size_bytes, buffer, DECIMAL_BASE);
     puts(buffer);
+    puts("\n");
 
     return size_bytes;
 

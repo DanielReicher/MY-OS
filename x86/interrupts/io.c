@@ -1,4 +1,5 @@
 #include "io.h"
+#include "lib/stdint.h"
 
 void io_wait()
 {

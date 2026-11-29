@@ -1,7 +1,12 @@
+/*
+------------------keyboard driver---------------------------
+*/
+
 #include "keyboard.h"
 #include "irq.h"
 #include "io.h"
-#include "lib/stdint.h"
+#include "isr.h"
+#include "../lib/stdint.h"
 
 #define KEYBOARD_DATA_PORT 0x60 
 

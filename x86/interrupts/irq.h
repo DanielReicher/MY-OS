@@ -1,6 +1,7 @@
 #ifndef IRQ_H
 #define IRQ_H
 
+#include "lib/stdio.h"
 #include "isr.h"
 
 typedef void (*IRQHandler)(Registers* regs);

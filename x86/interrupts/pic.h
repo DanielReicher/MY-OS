@@ -7,7 +7,7 @@ THIS IS A PIC DRIVERR!! :)
 #ifndef PIC_H
 #define PIC_H
 
-#include "stdint.h"
+#include "lib/stdint.h"
 
 //pic1 & 2 data & command address
 #define PIC1            0x20    //IO base address for master PIC 

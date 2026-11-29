@@ -4,8 +4,8 @@
 #ifndef IDT_H
 #define IDT_H
 
-#include "stdint.h"
-#include "stdbool.h"
+#include "lib/stdint.h"
+#include "lib/stdbool.h"
 
 #define IDT_MAX_DESCRIPTORS 256
 
@@ -26,13 +26,6 @@ typedef struct idtr_t //idtr (idt register) struct
 
 void idt_set_descriptor(uint8_t vector, void* isr, uint8_t flags); //a function to set an IDT entry for a specific interrupt vector
 void idt_init(void); //initializes the Interrupt Descriptor Table
-
-__attribute__((aligned(0x10)))
-static idt_entry_t idt[256]; // Create an array of IDT entries; aligned for performance
-
-static idtr_t idtr;
-
-static bool vectors[IDT_MAX_DESCRIPTORS ]; //number of IDT's entries
 
 extern void* isr_stub_table[]; //save the interrupts functions addresses
 

@@ -34,7 +34,7 @@ isr_common:
     mov gs, ax
 
     push esp ;pass pointer to Registers struct on the stack (Registers* regs)
-    call exception_handler
+    call ISR_exception_handler
     add esp, 4 ;clean up the pushed esp argument
 
     pop eax ;restore orirginal data segment

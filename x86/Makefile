@@ -42,8 +42,8 @@ boot := boot.asm
 build_dir := build
 img := $(build_dir)/floppy.img
 bin := $(build_dir)/boot.bin
-c_src := test.c lib/stdlib.c $(wildcard Interrupts/*.c)
-asm_src := $(wildcard Interrupts/*.asm)
+c_src := test.c lib/stdlib.c $(wildcard interrupts/*.c)
+asm_src := $(wildcard interrupts/*.asm)
 c_obj := $(c_src:.c=.o)
 asm_obj := $(asm_src:.asm=.o)
 all_obj := $(c_obj) $(asm_obj)

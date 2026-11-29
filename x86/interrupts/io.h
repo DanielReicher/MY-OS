@@ -1,7 +1,7 @@
 #ifndef IO_H
 #define IO_H
 
-#include "stdint.h"
+#include "lib/stdint.h"
 
 #define UNUSED_PORT 0x80
 

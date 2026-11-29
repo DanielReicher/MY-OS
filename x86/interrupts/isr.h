@@ -1,5 +1,7 @@
 #pragma once
-#include "stdint.h"
+
+#include "lib/stdio.h"
+#include "lib/stdint.h"
 
 typedef struct 
 {
@@ -14,4 +16,4 @@ typedef void (*ISRHandler)(Registers* regs);
 
 void ISR_Initialize();
 void ISR_RegisterHandler(int interrupt, ISRHandler handler);
-void static ISR_exception_handler(Registers* regs);
+void ISR_exception_handler(Registers* regs);
