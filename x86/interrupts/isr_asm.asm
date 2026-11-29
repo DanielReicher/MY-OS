@@ -28,7 +28,7 @@ isr_common:
     push eax ;save data segment descriptor
 
     mov ax, 0x10 ;load kernel data segment descriptor
-    mox ds, ax
+    mov ds, ax
     mov es, ax
     mov fs, ax
     mov gs, ax
@@ -38,7 +38,7 @@ isr_common:
     add esp, 4 ;clean up the pushed esp argument
 
     pop eax ;restore orirginal data segment
-    mox ds, ax
+    mov ds, ax
     mov es, ax
     mov fs, ax
     mov gs, ax
