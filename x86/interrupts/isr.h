@@ -14,3 +14,4 @@ typedef void (*ISRHandler)(Registers* regs);
 
 void ISR_Initialize();
 void ISR_RegisterHandler(int interrupt, ISRHandler handler);
+void static ISR_exception_handler(Registers* regs);

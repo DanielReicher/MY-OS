@@ -3,7 +3,9 @@
 #include "idt.h"
 #include "io.h"
 
-#define NUM_OF_INTERRUPTS 32
+#define NUM_OF_INTERRUPTS 48
+#define UNHANDLED_EXCEPTIONS 32
+
 #define INTERRUPT_GATE 0x8E
 
 ISRHandler ISRHandlers[NUM_OF_INTERRUPTS]; //*there are 256 interrupt vectors. TO-DO: add interrupts
@@ -32,6 +34,9 @@ void ISR_exception_handler(Registers* regs)
         //look up the registered driver/handler for this interrupt vector and invoke it, passing the CPU registers state
         ISRHandlers[regs->interrupt](regs); 
     }
-    
-    //TO-DO: add more else if and else for kernel panic
+    else if(regs->interrupt < UNHANDLED_EXCEPTIONS)
+    {
+        //TO-DO: add more else if and else for kernel panic
+        for(;;); // Halt CPU
+    }
 }

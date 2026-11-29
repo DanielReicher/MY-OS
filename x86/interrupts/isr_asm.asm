@@ -3,7 +3,7 @@
 
 bits 32
 
-extern exception_handler ;from the c file
+extern ISR_exception_handler  ;from the c file
 
 ;macro for CPU exceptions that automatically push an error code
 %macro isr_err_stub 1
