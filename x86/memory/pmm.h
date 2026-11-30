@@ -11,6 +11,8 @@
 
 #define SAFE_HIGH_MEM_START 0x100000ULL //the ULL tells the compiler to treat it as unsigned long long
 
+#define TAKEN 0xFF //0xFF in binary is 11111111
+
 /*
 a function to calculate the size of the bitmap in bytes
 */
@@ -23,7 +25,17 @@ returns- the start address if there is enough space, if not returns 0
 uint8_t* find_bitmap_address(void);
 
 /*
-a function to initialize the bitmap
+marks the bit to free (0)
+*/
+void bitmap_clear(uint64_t bit);
+
+/*
+marks the bit to taken (1)
+*/
+void bitmap_set(uint64_t bit);
+
+/*
+a function to initialize the bitmap 
 */
 void bitmap_initialization(void);
 
