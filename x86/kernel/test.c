@@ -4,6 +4,7 @@
 #include "interrupts/idt.h"
 #include "interrupts/isr.h"
 #include "interrupts/irq.h"
+#include "sortMemoryListBios.h"
 
 #define VGA_ADDR ((unsigned char*)0xB8000)
 #define VGA_WIDTH 80
@@ -13,16 +14,11 @@
 #define CYAN_ON_BLACK 0x0B
 #define WHITE_ON_BLACK 0x0f
 
-#define MEM_TABLE_ADRRESS 0x504
-#define MEM_TABLE_SIZE_ADRRESS 0x500
-
 #define DECIMAL_BASE 10
 
 void clear_screen();
 
 void puts (const char *str);
-
-uint32_t memory_map_table_size(void);
 
 static unsigned int vga_index = 0;
 
@@ -32,7 +28,13 @@ void _start(void)
 
     clear_screen();
     puts(str);
-    memory_map_table_size();
+
+    char buffer[50];
+    uint32_t size_bytes = memory_bios_list_size();
+    itoa(size_bytes, buffer, DECIMAL_BASE);
+
+    puts(buffer);
+    puts("\n");
 
     idt_init();
     ISR_Initialize();
@@ -90,17 +92,3 @@ void puts(const char *str)
 
 }
 
-uint32_t memory_map_table_size()
-{
-    char buffer[50];
-    
-    // Read the first 16-bit value at the EBDA address (size in KiB)
-    uint16_t size_bytes = *(volatile uint16_t*)MEM_TABLE_SIZE_ADRRESS;
-
-    itoa(size_bytes, buffer, DECIMAL_BASE);
-    puts(buffer);
-    puts("\n");
-
-    return size_bytes;
-
-}
