@@ -36,10 +36,6 @@ Your code must be able to handle areas that don't start or end on any sort of "p
 
 #define USABLE_RAM_TYPE 1
 
-#define PAGE_SIZE_BYTES 4096
-
-#define BYTE_INTO_BIT 8
-
 typedef struct __attribute__((packed)) e820_entry24_bytes
 {
     uint64_t base_addr;
@@ -63,9 +59,5 @@ a function to find the highest usable RAM address
 */
 uint64_t highest_RAM_address(const e820_entry24_bytes* entires, uint32_t tableSize);
 
-/*
-a function to calculate the size of the bitmap
-*/
-uint8_t* bitmap_size(void);
 
 #endif

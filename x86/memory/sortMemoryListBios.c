@@ -58,12 +58,3 @@ uint64_t highest_RAM_address(const e820_entry24_bytes* entires, uint32_t tableSi
     return highestAddress;
 }
 
-uint8_t* bitmap_size()
-{
-    uint64_t highestAddress = highest_RAM_address((const e820_entry24_bytes*)MEM_LIST_ADRRESS, memory_bios_list_size());
-    uint64_t totalPages = highestAddress / PAGE_SIZE_BYTES;
-    uint8_t  bitmapSize = (totalPages + 7) / BYTE_INTO_BIT; //adding 7 to round up the number
-
-    return bitmapSize;
-
-}
