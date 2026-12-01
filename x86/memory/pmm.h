@@ -12,6 +12,7 @@
 #define SAFE_HIGH_MEM_START 0x100000ULL //the ULL tells the compiler to treat it as unsigned long long
 
 #define TAKEN 0xFF //0xFF in binary is 11111111
+#define FREE 0x00 //0x00 in binary is 00000000
 
 /*
 a function to calculate the size of the bitmap in bytes
@@ -43,7 +44,7 @@ void bitmap_initialization(void);
 /*
 a function to find a free page and set it as taken
 arguments- none
-returns-the address of the page we allocate, null if there is no free space
+returns-the address of the page we allocate, 0 if there is no free space
 */
 void* bitmap_alloc_page(void);
 

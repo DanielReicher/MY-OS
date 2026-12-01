@@ -106,7 +106,7 @@ void bitmap_initialization()
         return;
     }
 
-    for(i = 0; i < bitmap_size; i++)
+    for(i = 0; i < bitmapSize; i++)
     {
         bitmap[i] = TAKEN; //initialize all the space to taken
     }
@@ -136,8 +136,35 @@ void bitmap_initialization()
     pageStart = ((uint32_t)bitmap) / PAGE_SIZE_BYTES;
     pageCount = (bitmapSize + PAGE_SIZE_BYTES - 1) / PAGE_SIZE_BYTES;
 
-    for (uint64_t i = 0; i < pageCount; i++)
+    for ( i = 0; i < pageCount; i++)
     {
         bitmap_set(pageStart + i);
     }
+}
+
+void* bitmap_alloc_page()
+{
+    uint32_t bitmapSize = bitmap_size();
+    uint64_t page = 0;
+    uint64_t i = 0;
+    uint8_t j = 0;
+
+    for(i = 0; i < bitmapSize; i++)
+    {
+        //if the byte is not taken, meaning there is at least 1 free page
+        if (bitmap[i] != TAKEN)
+        {
+            for(j = 0; j < BYTE_INTO_BIT; j++)
+            {
+                if((bitmap[i] & ( 1 << bit)) == 0) //if this bit is free
+                {
+                    page = ((uint64_t)i * BYTE_INTO_BIT) + bit;
+                    bitmap_set(page); //mark this page as taken
+
+                    return (void*)(uintptr_t)(pageIndex * PAGE_SIZE_BYTES);
+                }
+            }
+        } 
+    }
+    return 0;
 }
