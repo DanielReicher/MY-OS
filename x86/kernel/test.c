@@ -4,7 +4,8 @@
 #include "interrupts/idt.h"
 #include "interrupts/isr.h"
 #include "interrupts/irq.h"
-#include "sortMemoryListBios.h"
+#include "memory/sortMemoryListBios.h"
+#include "memory/pmm.h"
 
 #define VGA_ADDR ((unsigned char*)0xB8000)
 #define VGA_WIDTH 80
@@ -35,6 +36,8 @@ void _start(void)
 
     puts(buffer);
     puts("\n");
+
+    bitmap_initialization();
 
     idt_init();
     ISR_Initialize();

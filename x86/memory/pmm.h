@@ -19,10 +19,11 @@ a function to calculate the size of the bitmap in bytes
 uint32_t bitmap_size(void);
 
 /*
-a function to look for a free space that is large enough to store thr bitmap
+a function to look for a free space that is large enough to store the wanted size
+arguments- a uint32_t size
 returns- the start address if there is enough space, if not returns 0
 */
-uint8_t* find_bitmap_address(void);
+uint8_t* find_free_space_address(uint32_t size);
 
 /*
 marks the bit to free (0)
