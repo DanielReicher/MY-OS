@@ -16,10 +16,11 @@ uint32_t bitmap_size()
     return bitmapSize;
 }
 
-uint8_t* find_free_space_address(uint32_t size)
+uint8_t* find_bitmap_address()
 {
     //cast the raw physical address into a pointer to an array of the structs
     e820_entry24_bytes* list = (e820_entry24_bytes*)MEM_LIST_ADRRESS;
+    uint32_t bitmapSize = bitmap_size();
     uint32_t numEntries = memory_bios_list_size() / ENTRY_SIZE_BYTES; 
 
     uint64_t startAddress = 0;
@@ -41,8 +42,8 @@ uint8_t* find_free_space_address(uint32_t size)
                 startAddress = SAFE_HIGH_MEM_START; 
             }
 
-            //check if the remaining region above 1MB is large enough for the size we got
-            if (endAddress > startAddress && (endAddress - startAddress) >= size)
+            //check if the remaining region above 1MB is large enough for the bitmap
+            if (endAddress > startAddress && (endAddress - startAddress) >= bitmapSize)
             {
                 return ((uint8_t*)(uint32_t)startAddress);
             }
@@ -86,7 +87,7 @@ void bitmap_initialization()
     uint32_t numEntries = memory_bios_list_size() / ENTRY_SIZE_BYTES;
 
     uint32_t bitmapSize = bitmap_size();
-    bitmap= find_bitmap_address(bitmapSize);
+    bitmap= find_bitmap_address();
 
     uint64_t highestAddress = highest_RAM_address((const e820_entry24_bytes*)MEM_LIST_ADRRESS, memory_bios_list_size());
 

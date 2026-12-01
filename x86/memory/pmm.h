@@ -19,11 +19,11 @@ a function to calculate the size of the bitmap in bytes
 uint32_t bitmap_size(void);
 
 /*
-a function to look for a free space that is large enough to store the wanted size
-arguments- a uint32_t size
+a function to look for a free space that is large enough to store the bitmap
+arguments- none
 returns- the start address if there is enough space, if not returns 0
 */
-uint8_t* find_free_space_address(uint32_t size);
+uint8_t* find_bitmap_address();
 
 /*
 marks the bit to free (0)
@@ -39,5 +39,12 @@ void bitmap_set(uint64_t bit);
 a function to initialize the bitmap 
 */
 void bitmap_initialization(void);
+
+/*
+a function to find a free page and set it as taken
+arguments- none
+returns-the address of the page we allocate, null if there is no free space
+*/
+void* bitmap_alloc_page(void);
 
 #endif
