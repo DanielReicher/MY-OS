@@ -48,4 +48,11 @@ returns-the address of the page we allocate, 0 if there is no free space
 */
 void* bitmap_alloc_page(void);
 
+/*
+a function to free a wanted page
+arguments- address
+returns- do not returns
+*/
+void bitmap_free_page(void* address);
+
 #endif

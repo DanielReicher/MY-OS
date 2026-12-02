@@ -168,3 +168,8 @@ void* bitmap_alloc_page()
     }
     return 0;
 }
+
+void bitmap_free_page(void* address)
+{
+    
+}
