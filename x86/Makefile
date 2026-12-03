@@ -56,12 +56,12 @@ all_obj := $(c_obj) $(asm_obj)
 run: $(img)
 	qemu-system-i386 -fda $(img)
 
-$(img): $(bin) test.bin | $(build_dir)
+$(img): $(bin) main.bin | $(build_dir)
 	@# Make sure we build the file completely from scratch.
 	rm -f $@
 	dd if=/dev/zero of=$@ bs=1024 count=1440
 	dd if=$(bin) of=$@ conv=notrunc
-	dd if=test.bin of=$@ conv=notrunc bs=512 seek=1
+	dd if=main.bin of=$@ conv=notrunc bs=512 seek=1
 
 $(bin): $(src) | $(build_dir)
 	nasm $(boot) -f bin -o $@
@@ -72,12 +72,12 @@ $(bin): $(src) | $(build_dir)
 %.o: %.asm
 	nasm $< "-f" elf32 "-o" $@
 
-test.out: $(all_obj)
-	$(ld) $(ld_flags) $(all_obj) "-o" test.out
+main.out: $(all_obj)
+	$(ld) $(ld_flags) $(all_obj) "-o" main.out
 	
-test.bin: test.out
+main.bin: main.out
 	@# The `-O` flag specifies the output format.
-	$(objcopy) $(objcopy_flags) -I elf32-i386 -O binary test.out test.bin
+	$(objcopy) $(objcopy_flags) -I elf32-i386 -O binary main.out main.bin
 
 $(build_dir):
 	mkdir -p $@
@@ -86,4 +86,4 @@ $(build_dir):
 .PHONY: clean
 clean:
 	rm -r -f build
-	rm "-f" $(all_obj) test.out test.bin
+	rm "-f" $(all_obj) main.out main.bin
