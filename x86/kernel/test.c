@@ -23,6 +23,8 @@ void puts (const char *str);
 
 static unsigned int vga_index = 0;
 
+void test_PMM(void);
+
 void _start(void) 
 {
     const char *str = KERNEL_MSG;
@@ -38,6 +40,7 @@ void _start(void)
     puts("\n");
 
     bitmap_initialization();
+    test_PMM();
 
     idt_init();
     ISR_Initialize();
@@ -95,3 +98,43 @@ void puts(const char *str)
 
 }
 
+void test_PMM()
+{
+    puts("testing PMM\n");
+
+    void* p1 = bitmap_alloc_page();
+    void* p2 = bitmap_alloc_page();
+
+    char buffer[32];
+
+    puts("p1: ");
+    itoa((uint32_t)(uintptr_t)p1, buffer, DECIMAL_BASE);
+    puts(buffer);
+
+    puts("\np2: ");
+    itoa((uint32_t)(uintptr_t)p2, buffer, DECIMAL_BASE);
+    puts(buffer);
+
+    uint32_t* ptr = (uint32_t*)p1;
+    *ptr = 0x12345678;
+    if(*ptr == 0x12345678)
+    {
+        puts("\nmemory read & write works!\n");
+    }
+
+    bitmap_free_page(p1);
+    void* p3 = bitmap_alloc_page();
+    puts("p3 after freeing p1: ");
+    itoa((uint32_t)(uintptr_t)p3, buffer, DECIMAL_BASE);
+    puts(buffer);
+    puts("\n");
+
+    if (p1 == p3 && ((uintptr_t)p2 - (uintptr_t)p1) == 0x1000)
+    {
+        puts("PMM TEST PASSED!\n");
+    }
+    else
+    {
+        puts("PMM TEST FAILED!\n");
+    }
+}

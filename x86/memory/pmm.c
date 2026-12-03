@@ -156,12 +156,12 @@ void* bitmap_alloc_page()
         {
             for(j = 0; j < BYTE_INTO_BIT; j++)
             {
-                if((bitmap[i] & ( 1 << bit)) == 0) //if this bit is free
+                if((bitmap[i] & ( 1U << j)) == 0) //if this bit is free
                 {
-                    page = ((uint64_t)i * BYTE_INTO_BIT) + bit;
+                    page = ((uint64_t)i * BYTE_INTO_BIT) + j;
                     bitmap_set(page); //mark this page as taken
 
-                    return (void*)(uintptr_t)(pageIndex * PAGE_SIZE_BYTES);
+                    return (void*)(uintptr_t)(page * PAGE_SIZE_BYTES);
                 }
             }
         } 
@@ -171,5 +171,11 @@ void* bitmap_alloc_page()
 
 void bitmap_free_page(void* address)
 {
-    
+    if (address == 0)
+    {
+        return;
+    }
+
+    uint64_t pageIndex = (uintptr_t)address / PAGE_SIZE_BYTES;
+    bitmap_clear(pageIndex);
 }
