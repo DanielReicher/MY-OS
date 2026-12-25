@@ -26,6 +26,7 @@ a function to allocate page directory and page table
 arguments- none
 returns- page directory address
 */
-uint32_t allocating_first_pd_pt(void);
+void allocating_enabling_pd_pt(void);
+
 
 #endif

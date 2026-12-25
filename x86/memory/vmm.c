@@ -2,7 +2,7 @@
 #include "pmm.h"
 #include "lib/stdio.h"
 
-uint32_t* allocating_first_pd_pt(void)
+void allocating_enabling_pd_pt(void)
 {
     uint32_t* page_directory = bitmap_alloc_page();
 
@@ -37,5 +37,7 @@ uint32_t* allocating_first_pd_pt(void)
     //connect the first page table to the first page directory entry
     page_directory[0] = (page_table_address & 0xFFFFF000) | 0x3;
 
-    return page_directory;
+
+    //enabling paging
+    enable_paging(*page_directory);
 }
