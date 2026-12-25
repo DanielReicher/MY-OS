@@ -1,7 +1,5 @@
 #include "irq.h"
 #include "pic.h"
-#include "isr.h"
-#include "lib/stdio.h"
 
 #define HANDLERS 16 //8 from slave pic + 8 from master pic = 16
 #define PIC_REMAP_OFFSET 32
